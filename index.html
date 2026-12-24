@@ -1,0 +1,1533 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CardMaster Academy</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0c0b13;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 13, 25, 0.96);
+    border-bottom: 1px solid #282438;
+    backdrop-filter: blur(12px);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #a78bfa;
+    white-space: nowrap;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: #c9c5d6;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+nav button:hover,
+nav button.active {
+    color: #a78bfa;
+}
+
+.language {
+    background: #211b32;
+    border: 1px solid #48376d;
+    color: white;
+    padding: 9px 14px;
+    border-radius: 9px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 24px;
+}
+
+.section {
+    padding: 85px 0;
+}
+
+.hero {
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at 75% 40%, #38245e 0%, transparent 45%),
+        #0c0b13;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero-label {
+    display: inline-block;
+    background: #241a3c;
+    color: #c4a8ff;
+    border: 1px solid #513a7c;
+    padding: 8px 15px;
+    border-radius: 30px;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.12;
+    margin-bottom: 25px;
+}
+
+h1 span,
+.gradient {
+    color: #a78bfa;
+}
+
+.hero p {
+    color: #aaa5bb;
+    font-size: 18px;
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.primary-btn:hover {
+    background: #7544df;
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: #211b32;
+    color: #c4a8ff;
+    border: 1px solid #49366e;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.secondary-btn:hover {
+    background: #302346;
+}
+
+.section-title {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    color: #a9a4b7;
+    margin-bottom: 40px;
+}
+
+.courses-grid,
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.course-card,
+.benefit-card {
+    background: #151320;
+    border: 1px solid #29243b;
+    border-radius: 17px;
+    padding: 26px;
+    transition: 0.25s;
+}
+
+.course-card:hover,
+.benefit-card:hover {
+    transform: translateY(-5px);
+    border-color: #8056c9;
+}
+
+.course-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2a1e45;
+    color: #c4a8ff;
+    font-size: 26px;
+    margin-bottom: 22px;
+}
+
+.course-card h3,
+.benefit-card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.course-card p,
+.benefit-card p {
+    color: #aaa5bb;
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+.course-meta {
+    color: #928ba5;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.course-card button {
+    width: 100%;
+}
+
+.benefit-card {
+    min-height: 190px;
+}
+
+.benefit-card .course-icon {
+    margin-bottom: 15px;
+}
+
+.detail-page {
+    display: none;
+    min-height: 75vh;
+    padding: 55px 0 90px;
+}
+
+.detail-page.visible {
+    display: block;
+}
+
+.detail-back {
+    margin-bottom: 35px;
+}
+
+.detail-header {
+    background:
+        radial-gradient(ellipse at 85% 20%, #38245e 0%, transparent 55%),
+        #151320;
+    border: 1px solid #302744;
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 30px;
+}
+
+.detail-header .course-icon {
+    width: 65px;
+    height: 65px;
+    font-size: 31px;
+}
+
+.detail-header h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin-bottom: 15px;
+}
+
+.detail-header p {
+    color: #b7b1c8;
+    font-size: 17px;
+    max-width: 750px;
+}
+
+.detail-info {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+    color: #c4a8ff;
+}
+
+.detail-block {
+    background: #151320;
+    border: 1px solid #29243b;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 22px;
+}
+
+.detail-block h2 {
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+.detail-block p {
+    color: #aaa5bb;
+}
+
+.program-list {
+    list-style: none;
+}
+
+.program-list li {
+    padding: 15px 0;
+    border-bottom: 1px solid #302a40;
+    color: #d3cede;
+}
+
+.program-list li:last-child {
+    border-bottom: none;
+}
+
+.program-list li::before {
+    content: "✓";
+    color: #a78bfa;
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+.result-box {
+    background: #211b32;
+    border: 1px solid #49366e;
+    border-radius: 13px;
+    padding: 22px;
+    margin-top: 20px;
+}
+
+.result-box p {
+    color: #d2c7ed;
+}
+
+footer {
+    border-top: 1px solid #29243b;
+    padding: 30px 20px;
+    text-align: center;
+    color: #777186;
+    font-size: 14px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 850px) {
+    .courses-grid,
+    .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    nav button {
+        font-size: 13px;
+    }
+
+    .courses-grid,
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .detail-header {
+        padding: 25px;
+    }
+
+    .hero {
+        min-height: 480px;
+    }
+}
+
+/* СИСТЕМА ОБУЧЕНИЯ */
+.learning-page {
+    display: none;
+    min-height: 75vh;
+    padding: 45px 0 90px;
+}
+.learning-page.visible { display: block; }
+.learning-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 22px 0 28px;
+}
+.learning-layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+.lesson-sidebar, .lesson-content {
+    background: #151320;
+    border: 1px solid #29243b;
+    border-radius: 16px;
+    padding: 24px;
+}
+.lesson-sidebar h2, .lesson-content h2 { margin-bottom: 16px; }
+.lesson-item {
+    width: 100%;
+    display: block;
+    text-align: left;
+    background: #1d192a;
+    border: 1px solid transparent;
+    color: #d3cede;
+    border-radius: 10px;
+    padding: 13px 14px;
+    margin: 9px 0;
+    line-height: 1.4;
+}
+.lesson-item:hover, .lesson-item.active {
+    border-color: #8056c9;
+    background: #2a1e45;
+}
+.lesson-item.completed::after {
+    content: " ✓";
+    color: #a78bfa;
+    float: right;
+}
+.lesson-number {
+    display: block;
+    color: #a78bfa;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+.lesson-content p { color: #b7b1c8; margin: 14px 0; }
+.lesson-content ul { list-style: none; margin: 18px 0; }
+.lesson-content li {
+    padding: 10px 0;
+    border-bottom: 1px solid #302a40;
+    color: #d3cede;
+}
+.lesson-content li::before {
+    content: "•";
+    color: #a78bfa;
+    font-size: 20px;
+    margin-right: 10px;
+}
+.lesson-task {
+    background: #211b32;
+    border: 1px solid #49366e;
+    border-radius: 13px;
+    padding: 20px;
+    margin: 24px 0;
+}
+.lesson-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+.progress-track {
+    width: 100%;
+    height: 9px;
+    background: #29243b;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0 7px;
+}
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: #8b5cf6;
+    transition: width .25s ease;
+}
+.progress-label { color: #aaa5bb; font-size: 13px; }
+@media (max-width: 760px) {
+    .learning-layout { grid-template-columns: 1fr; }
+    .lesson-sidebar { order: 2; }
+    .lesson-content { order: 1; }
+}
+
+
+/* ПРАКТИЧЕСКИЙ КОНСТРУКТОР КАРТОЧКИ */
+.practice-builder {
+    display: none;
+    background: #151320;
+    border: 1px solid #49366e;
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 24px;
+}
+.practice-builder.visible { display: block; }
+.practice-brief {
+    background: #211b32;
+    border: 1px solid #49366e;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 16px 0 22px;
+}
+.practice-brief p, .practice-note { color: #b7b1c8; }
+.practice-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(250px, .85fr);
+    gap: 20px;
+}
+.practice-fields label {
+    display: block;
+    color: #d3cede;
+    font-weight: bold;
+    margin: 13px 0 7px;
+}
+.practice-fields input, .practice-fields textarea {
+    width: 100%;
+    background: #0f0d18;
+    color: #fff;
+    border: 1px solid #393149;
+    border-radius: 9px;
+    padding: 12px;
+    font: inherit;
+    outline: none;
+}
+.practice-fields input:focus, .practice-fields textarea:focus { border-color: #9b75ec; }
+.practice-fields textarea { min-height: 85px; resize: vertical; }
+.practice-preview {
+    background: #f1edf7;
+    color: #211b32;
+    border-radius: 14px;
+    padding: 18px;
+    min-height: 300px;
+}
+.practice-preview .preview-tag {
+    display: inline-block;
+    background: #e2d7f5;
+    color: #5b3b91;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+.practice-preview h3 { color: #211b32; font-size: 23px; line-height: 1.2; margin: 8px 0 12px; }
+.practice-preview p { color: #5d5669; margin: 10px 0; }
+.preview-product {
+    min-height: 115px;
+    border-radius: 10px;
+    background: linear-gradient(135deg,#d9c9f1,#f8f5fc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #62458d;
+    font-size: 48px;
+    margin: 10px 0 14px;
+}
+.practice-feedback {
+    margin-top: 14px;
+    padding: 13px;
+    border-radius: 10px;
+    background: #211b32;
+    color: #d8c9f4;
+    display: none;
+}
+.practice-feedback.visible { display: block; }
+@media (max-width: 760px) {
+    .practice-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo">CardMaster Academy</div>
+
+        <nav>
+            <button class="nav-btn active" data-page="home" onclick="showPage('home')" data-ru="Главная" data-en="Home">Главная</button>
+            <button class="nav-btn" data-page="courses" onclick="showPage('courses')" data-ru="Курсы" data-en="Courses">Курсы</button>
+            <button class="nav-btn" data-page="benefits" onclick="showPage('benefits')" data-ru="Преимущества" data-en="Benefits">Преимущества</button>
+        </nav>
+
+        <button class="language" onclick="toggleLanguage()" id="languageBtn">EN</button>
+    </div>
+</header>
+
+<!-- ГЛАВНАЯ -->
+
+<main id="mainContent">
+
+<section id="home" class="hero page-section">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-label" data-ru="Обучение работе с маркетплейсами" data-en="Marketplace education">
+                Обучение работе с маркетплейсами
+            </div>
+
+            <h1 data-ru="Создавай карточки товаров, которые <span>продают</span>" data-en="Create product cards that <span>sell</span>">
+                Создавай карточки товаров, которые <span>продают</span>
+            </h1>
+
+            <p data-ru="Освой создание профессиональных карточек товаров для Wildberries и Ozon. Получи знания, которые помогут развивать свой магазин и зарабатывать на навыках." data-en="Learn to create professional product cards for Wildberries and Ozon. Gain skills to grow your store and build your career.">
+                Освой создание профессиональных карточек товаров для Wildberries и Ozon. Получи знания, которые помогут развивать свой магазин и зарабатывать на навыках.
+            </p>
+
+            <button class="primary-btn" onclick="showPage('courses')" data-ru="Посмотреть курсы" data-en="Explore courses">
+                Посмотреть курсы
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- КУРСЫ -->
+
+<section id="courses" class="section page-section">
+    <div class="container">
+        <h2 class="section-title" data-ru="Наши курсы" data-en="Our courses">Наши курсы</h2>
+
+        <p class="section-subtitle" data-ru="Выбери направление и начни обучение" data-en="Choose your direction and start learning">
+            Выбери направление и начни обучение
+        </p>
+
+        <div class="courses-grid">
+
+            <div class="course-card">
+                <div class="course-icon">01</div>
+                <h3 data-ru="Основы карточек товаров" data-en="Product Card Basics">Основы карточек товаров</h3>
+                <p data-ru="Научись создавать карточки товаров с нуля и разберись в принципах работы маркетплейсов." data-en="Learn to create product cards from scratch and understand how marketplaces work.">
+                    Научись создавать карточки товаров с нуля и разберись в принципах работы маркетплейсов.
+                </p>
+                <div class="course-meta" data-ru="6 модулей · Для новичков" data-en="6 modules · Beginners">
+                    6 модулей · Для новичков
+                </div>
+                <button class="primary-btn" onclick="openCourse(0)" data-ru="Подробнее" data-en="Learn more">Подробнее</button>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">02</div>
+                <h3 data-ru="Дизайн продающих карточек" data-en="Selling Card Design">Дизайн продающих карточек</h3>
+                <p data-ru="Изучай композицию, цвета, оформление и создание привлекательных изображений товаров." data-en="Learn composition, colors, layouts and how to create attractive product images.">
+                    Изучай композицию, цвета, оформление и создание привлекательных изображений товаров.
+                </p>
+                <div class="course-meta" data-ru="8 модулей · Средний уровень" data-en="8 modules · Intermediate">
+                    8 модулей · Средний уровень
+                </div>
+                <button class="primary-btn" onclick="openCourse(1)" data-ru="Подробнее" data-en="Learn more">Подробнее</button>
+            </div>
+
+            <div class="course-card">
+                <div class="course-icon">03</div>
+                <h3 data-ru="Продвижение и аналитика" data-en="Promotion and Analytics">Продвижение и аналитика</h3>
+                <p data-ru="Разберись в продвижении товаров, анализе конкурентов и улучшении результатов продаж." data-en="Learn product promotion, competitor analysis and how to improve sales performance.">
+                    Разберись в продвижении товаров, анализе конкурентов и улучшении результатов продаж.
+                </p>
+                <div class="course-meta" data-ru="7 модулей · Продвинутый уровень" data-en="7 modules · Advanced">
+                    7 модулей · Продвинутый уровень
+                </div>
+                <button class="primary-btn" onclick="openCourse(2)" data-ru="Подробнее" data-en="Learn more">Подробнее</button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ПРЕИМУЩЕСТВА -->
+
+<section id="benefits" class="section page-section">
+    <div class="container">
+        <h2 class="section-title" data-ru="Почему CardMaster Academy?" data-en="Why CardMaster Academy?">
+            Почему CardMaster Academy?
+        </h2>
+
+        <p class="section-subtitle" data-ru="Всё необходимое для развития навыков работы с маркетплейсами" data-en="Everything you need to develop marketplace skills">
+            Всё необходимое для развития навыков работы с маркетплейсами
+        </p>
+
+        <div class="benefits-grid">
+
+            <div class="benefit-card">
+                <div class="course-icon">01</div>
+                <h3 data-ru="Понятное обучение" data-en="Easy Learning">Понятное обучение</h3>
+                <p data-ru="Материалы объясняются простым языком, шаг за шагом." data-en="Materials are explained in simple language, step by step.">
+                    Материалы объясняются простым языком, шаг за шагом.
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="course-icon">02</div>
+                <h3 data-ru="Практические навыки" data-en="Practical Skills">Практические навыки</h3>
+                <p data-ru="Изучай инструменты и применяй знания на реальных примерах." data-en="Learn tools and apply your knowledge to real examples.">
+                    Изучай инструменты и применяй знания на реальных примерах.
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="course-icon">03</div>
+                <h3 data-ru="Развитие и рост" data-en="Growth">Развитие и рост</h3>
+                <p data-ru="Получай новые знания и развивай навыки для работы с маркетплейсами." data-en="Gain new knowledge and develop your marketplace skills.">
+                    Получай новые знания и развивай навыки для работы с маркетплейсами.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ОТДЕЛЬНАЯ СТРАНИЦА ПОДРОБНОСТЕЙ КУРСА -->
+
+<section id="courseDetails" class="detail-page">
+    <div class="container">
+
+        <button class="secondary-btn detail-back" onclick="backToCourses()" data-ru="← Назад к курсам" data-en="← Back to courses">
+            ← Назад к курсам
+        </button>
+
+        <div class="detail-header">
+            <div class="course-icon" id="detailIcon">01</div>
+            <h1 id="detailTitle">Название курса</h1>
+            <p id="detailDescription">Описание курса</p>
+
+            <div class="detail-info">
+                <span id="detailModules"></span>
+                <span id="detailLevel"></span>
+                <span id="detailDuration"></span>
+            </div>
+        </div>
+
+        <div class="detail-block">
+            <h2 data-ru="О курсе" data-en="About the course">О курсе</h2>
+            <p id="detailAbout"></p>
+        </div>
+
+        <div class="detail-block">
+            <h2 data-ru="Программа обучения" data-en="Course program">Программа обучения</h2>
+            <ul class="program-list" id="detailProgram"></ul>
+        </div>
+
+        <div class="detail-block">
+            <h2 data-ru="Чему ты научишься" data-en="What you will learn">Чему ты научишься</h2>
+            <ul class="program-list" id="detailSkills"></ul>
+        </div>
+
+        <div class="detail-block">
+            <h2 data-ru="Результат обучения" data-en="Learning outcome">Результат обучения</h2>
+            <div class="result-box">
+                <p id="detailResult"></p>
+            </div>
+        </div>
+
+
+        <button class="primary-btn" style="margin: 8px 0 22px;" onclick="startCourse(currentCourseIndex)" data-ru="Начать обучение" data-en="Start learning">
+            Начать обучение
+        </button>
+
+        <button class="secondary-btn" onclick="backToCourses()" data-ru="← Вернуться к курсам" data-en="← Return to courses">
+            ← Вернуться к курсам
+        </button>
+
+    </div>
+</section>
+
+
+<!-- СТРАНИЦА ОБУЧЕНИЯ -->
+<section id="learningPage" class="learning-page">
+    <div class="container">
+        <button class="secondary-btn" onclick="backToCourseDetails()" data-ru="← К описанию курса" data-en="← Back to course">← К описанию курса</button>
+
+        <div class="learning-top">
+            <div>
+                <h1 id="learningCourseTitle" style="font-size: clamp(28px, 4vw, 42px); margin: 18px 0 6px;">Обучение</h1>
+                <p id="learningCourseSubtitle" style="color:#aaa5bb;">Проходи уроки последовательно и отмечай завершённые.</p>
+            </div>
+            <div style="min-width:220px; max-width:320px; flex:1;">
+                <div class="progress-label" id="progressText">Прогресс: 0 из 3 уроков</div>
+                <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+                <div class="progress-label" id="progressPercent">0%</div>
+            </div>
+        </div>
+
+        <div class="learning-layout">
+            <aside class="lesson-sidebar">
+                <h2 data-ru="Уроки курса" data-en="Course lessons">Уроки курса</h2>
+                <div id="lessonList"></div>
+            </aside>
+
+            <article class="lesson-content">
+                <div class="progress-label" id="lessonCounter">Урок 1</div>
+                <h2 id="lessonTitle" style="font-size:28px; margin-top:8px;">Название урока</h2>
+                <p id="lessonIntro"></p>
+                <ul id="lessonPoints"></ul>
+                <div class="lesson-task">
+                    <strong data-ru="Практическое задание" data-en="Practical task">Практическое задание</strong>
+                    <p id="lessonTask" style="margin-bottom:0;"></p>
+                </div>
+                <section id="practiceBuilder" class="practice-builder">
+                    <h2 id="practiceHeading">Практическое задание</h2>
+                    <p class="practice-note" id="practiceInstructions">Выполни задание прямо здесь. Заполни поля и проверь свою работу.</p>
+                    <div class="practice-brief">
+                        <strong id="practiceProductTitle">Учебное задание</strong>
+                        <p id="practiceBriefText"></p>
+                    </div>
+                    <div class="practice-grid">
+                        <div class="practice-fields">
+                            <label id="practiceLabel1" for="practiceTitle">Поле 1</label>
+                            <input id="practiceTitle" maxlength="100" placeholder="Твой ответ">
+                            <label id="practiceLabel2" for="practiceBenefits">Поле 2</label>
+                            <textarea id="practiceBenefits" placeholder="Твой ответ"></textarea>
+                            <label id="practiceLabel3" for="practiceDescription">Поле 3</label>
+                            <textarea id="practiceDescription" placeholder="Твой ответ"></textarea>
+                            <label id="practiceLabel4" for="practiceVisual">Поле 4</label>
+                            <textarea id="practiceVisual" placeholder="Твой ответ"></textarea>
+                            <div class="lesson-actions">
+                                <button class="primary-btn" onclick="checkPractice()" data-ru="Проверить работу" data-en="Check my work">Проверить работу</button>
+                                <button class="secondary-btn" onclick="savePracticeDraft()" data-ru="Сохранить черновик" data-en="Save draft">Сохранить черновик</button>
+                            </div>
+                            <div id="practiceFeedback" class="practice-feedback"></div>
+                        </div>
+                        <div>
+                            <div class="practice-preview">
+                                <span class="preview-tag" id="practicePreviewTag">ТВОИ ОТВЕТЫ</span>
+                                <div class="preview-product">✎</div>
+                                <h3 id="previewTitle">Здесь появится твой ответ</h3>
+                                <p id="previewBenefits">Заполняй поля слева — ответы появятся здесь.</p>
+                                <p id="previewDescription"></p>
+                                <p><strong id="previewVisualLabel">Дополнительная информация:</strong> <span id="previewVisual"></span></p>
+                            </div>
+                            <p class="practice-note" style="font-size:13px; margin-top:10px;" id="practiceDisclaimer">Это учебное задание. Проверка оценивает заполнение полей, а не профессиональное качество решения.</p>
+                        </div>
+                    </div>
+                </section>
+                <div class="lesson-actions">
+                    <button class="primary-btn" id="completeLessonBtn" onclick="completeCurrentLesson()" data-ru="Отметить урок пройденным" data-en="Mark lesson complete">Отметить урок пройденным</button>
+                    <button class="secondary-btn" onclick="nextLesson()" data-ru="Следующий урок →" data-en="Next lesson →">Следующий урок →</button>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 CardMaster Academy. All rights reserved.
+</footer>
+
+<script>
+
+// ДАННЫЕ КУРСОВ
+// У каждого курса своё описание, программа и результаты.
+
+const courses = [
+
+    {
+        icon: "01",
+
+        title: {
+            ru: "Основы карточек товаров",
+            en: "Product Card Basics"
+        },
+
+        description: {
+            ru: "Полный старт в создании карточек товаров для Wildberries и Ozon. Подходит тем, кто раньше не работал с маркетплейсами.",
+            en: "A complete introduction to creating product cards for Wildberries and Ozon. Perfect for beginners."
+        },
+
+        modules: {
+            ru: "6 модулей",
+            en: "6 modules"
+        },
+
+        level: {
+            ru: "Начальный уровень",
+            en: "Beginner level"
+        },
+
+        duration: {
+            ru: "Примерно 2 недели",
+            en: "About 2 weeks"
+        },
+
+        about: {
+            ru: "Этот курс познакомит тебя с устройством маркетплейсов и основами создания товарных карточек. Ты узнаешь, из чего состоит хорошая карточка, как правильно представить товар и какие ошибки чаще всего допускают новички.",
+            en: "This course introduces marketplaces and the basics of product cards. You will learn what makes a good listing and how to present products effectively."
+        },
+
+        program: {
+            ru: [
+                "Знакомство с Wildberries и Ozon",
+                "Как устроена карточка товара",
+                "Название и описание товара",
+                "Характеристики и заполнение информации",
+                "Подготовка фотографий",
+                "Создание своей первой карточки"
+            ],
+
+            en: [
+                "Introduction to Wildberries and Ozon",
+                "How a product card works",
+                "Product titles and descriptions",
+                "Product specifications and information",
+                "Preparing product photos",
+                "Creating your first product card"
+            ]
+        },
+
+        skills: {
+            ru: [
+                "Понимать структуру карточки товара",
+                "Правильно заполнять основные поля",
+                "Составлять понятные описания",
+                "Подготавливать материалы для публикации"
+            ],
+
+            en: [
+                "Understand product card structure",
+                "Fill in the main product fields",
+                "Write clear product descriptions",
+                "Prepare materials for publishing"
+            ]
+        },
+
+        result: {
+            ru: "После обучения у тебя будут базовые знания для самостоятельного создания и оформления карточек товаров на маркетплейсах.",
+            en: "After completing the course, you will have the basic knowledge to create and manage product cards independently."
+        }
+    },
+
+    {
+        icon: "02",
+
+        title: {
+            ru: "Дизайн продающих карточек",
+            en: "Selling Card Design"
+        },
+
+        description: {
+            ru: "Научись превращать обычные фотографии товаров в привлекательные изображения, которые помогают покупателю разобраться в продукте.",
+            en: "Learn to turn ordinary product photos into attractive visuals that help customers understand a product."
+        },
+
+        modules: {
+            ru: "8 модулей",
+            en: "8 modules"
+        },
+
+        level: {
+            ru: "Средний уровень",
+            en: "Intermediate level"
+        },
+
+        duration: {
+            ru: "Примерно 3 недели",
+            en: "About 3 weeks"
+        },
+
+        about: {
+            ru: "Курс посвящён визуальному оформлению карточек. Ты познакомишься с основами дизайна, научишься работать с композицией, цветами, шрифтами и акцентами. Отдельное внимание уделим дополнительным изображениям, инфографике и единому стилю.",
+            en: "This course focuses on visual product design. You will learn composition, colors, typography, visual hierarchy, infographics and consistent styling."
+        },
+
+        program: {
+            ru: [
+                "Основы дизайна и композиции",
+                "Подбор цветовых сочетаний",
+                "Работа со шрифтами и текстом",
+                "Создание главного изображения",
+                "Инфографика для карточек товаров",
+                "Дополнительные слайды и преимущества",
+                "Обработка фотографий товара",
+                "Создание полноценной серии изображений"
+            ],
+
+            en: [
+                "Design and composition basics",
+                "Choosing color combinations",
+                "Working with fonts and text",
+                "Creating the main product image",
+                "Infographics for product cards",
+                "Additional slides and product benefits",
+                "Editing product photographs",
+                "Creating a complete image set"
+            ]
+        },
+
+        skills: {
+            ru: [
+                "Подбирать подходящие цвета и шрифты",
+                "Создавать визуально привлекательные карточки",
+                "Делать инфографику",
+                "Выделять важные особенности товара",
+                "Создавать единый стиль изображений"
+            ],
+
+            en: [
+                "Choose suitable colors and fonts",
+                "Create attractive product cards",
+                "Design infographics",
+                "Highlight important product features",
+                "Create a consistent visual style"
+            ]
+        },
+
+        result: {
+            ru: "В результате ты сможешь самостоятельно разрабатывать дизайн карточек товаров и создавать полноценные комплекты изображений для маркетплейсов.",
+            en: "You will be able to design product cards independently and create complete image sets for marketplaces."
+        }
+    },
+
+    {
+        icon: "03",
+
+        title: {
+            ru: "Продвижение и аналитика",
+            en: "Promotion and Analytics"
+        },
+
+        description: {
+            ru: "Изучи методы анализа конкурентов, поисковой оптимизации и продвижения товаров на маркетплейсах.",
+            en: "Learn competitor analysis, search optimization and product promotion strategies for marketplaces."
+        },
+
+        modules: {
+            ru: "7 модулей",
+            en: "7 modules"
+        },
+
+        level: {
+            ru: "Продвинутый уровень",
+            en: "Advanced level"
+        },
+
+        duration: {
+            ru: "Примерно 3 недели",
+            en: "About 3 weeks"
+        },
+
+        about: {
+            ru: "Этот курс поможет разобраться в том, как покупатели находят товары и какие факторы влияют на их выбор. Ты научишься анализировать конкурентов, работать с ключевыми запросами и оценивать эффективность карточки.",
+            en: "This course explains how customers find products and what influences their decisions. You will learn competitor analysis, keyword research and listing performance evaluation."
+        },
+
+        program: {
+            ru: [
+                "Как покупатели ищут товары",
+                "Анализ конкурентов",
+                "Поиск ключевых запросов",
+                "SEO-оптимизация названия и описания",
+                "Основы продвижения на маркетплейсах",
+                "Анализ показателей и статистики",
+                "Улучшение карточки по результатам анализа"
+            ],
+
+            en: [
+                "How customers search for products",
+                "Competitor analysis",
+                "Keyword research",
+                "SEO optimization of titles and descriptions",
+                "Marketplace promotion basics",
+                "Analyzing performance and statistics",
+                "Improving product cards using analytics"
+            ]
+        },
+
+        skills: {
+            ru: [
+                "Анализировать предложения конкурентов",
+                "Подбирать ключевые запросы",
+                "Улучшать названия и описания",
+                "Понимать основные показатели продаж",
+                "Находить слабые места карточки"
+            ],
+
+            en: [
+                "Analyze competitor listings",
+                "Find relevant keywords",
+                "Improve titles and descriptions",
+                "Understand key sales metrics",
+                "Identify weaknesses in product cards"
+            ]
+        },
+
+        result: {
+            ru: "После курса ты будешь понимать основные принципы продвижения и аналитики, а также сможешь самостоятельно находить возможности для улучшения товарных карточек.",
+            en: "After the course, you will understand promotion and analytics fundamentals and be able to identify opportunities to improve product listings."
+        }
+    }
+
+];
+
+
+const courseLessons = [
+    [
+        {
+            title: {ru:"Как устроены маркетплейсы",en:"How marketplaces work"},
+            intro: {ru:"Маркетплейс — это площадка, на которой продавцы размещают товары, а покупатели выбирают и заказывают их. Карточка товара помогает представить продукт и дать покупателю нужную информацию.",en:"A marketplace is a platform where sellers list products and customers discover and order them. A product listing presents the item and gives shoppers the information they need."},
+            points: {ru:["Продавец добавляет товар и заполняет его данные.","Покупатель находит товар через поиск, каталог или рекламу.","Карточка объединяет фотографии, название, описание, характеристики, цену и отзывы.","У разных площадок интерфейс отличается, но задача карточки одна — понятно представить товар."],en:["A seller adds a product and enters its details.","A shopper finds it through search, categories or advertising.","A listing combines photos, title, description, specifications, price and reviews.","Each marketplace has its own interface, but the listing's job is to present the product clearly."]},
+            task: {ru:"Открой Wildberries или Ozon и найди три товара из одной категории. Посмотри, какие элементы есть в каждой карточке.",en:"Open Wildberries or Ozon and find three products in the same category. Identify the elements shown in each listing."}
+        },
+        {
+            title: {ru:"Из чего состоит карточка товара",en:"Product card structure"},
+            intro: {ru:"Хорошая карточка отвечает на основные вопросы покупателя: что это за товар, чем он полезен, как выглядит и подходит ли ему.",en:"A good product card answers shoppers' key questions: what the product is, why it is useful, what it looks like and whether it suits their needs."},
+            points: {ru:["Название помогает быстро понять, что продаётся.","Фотографии показывают внешний вид и важные детали.","Описание раскрывает особенности и сценарии использования.","Характеристики содержат конкретные параметры товара.","Отзывы и рейтинг помогают оценить опыт других покупателей."],en:["The title quickly explains what is being sold.","Photos show appearance and important details.","The description explains features and use cases.","Specifications provide concrete product details.","Reviews and ratings share other buyers' experiences."]},
+            task: {ru:"Выбери одну карточку и выпиши её основные элементы: название, фотографии, описание и характеристики. Отметь, какой информации тебе не хватает как покупателю.",en:"Choose one listing and write down its main elements: title, photos, description and specifications. Note what information you would still want as a shopper."}
+        },
+        {
+            title: {ru:"Название и описание товара",en:"Product title and description"},
+            intro: {ru:"Название должно быть понятным и конкретным. Описание помогает раскрыть преимущества, особенности и способы использования без лишних обещаний.",en:"A title should be clear and specific. The description explains benefits, features and use cases without making unsupported claims."},
+            points: {ru:["Начинай с понятного названия самого товара.","Добавляй важные отличительные характеристики, если они подтверждены.","Пиши короткими абзацами и избегай повторов.","Не указывай свойства, которых у товара нет.","Проверяй текст на ошибки перед публикацией."],en:["Start with the product's clear name.","Add important distinguishing features when they are verified.","Use short paragraphs and avoid repetition.","Never claim features the product does not have.","Proofread before publishing."]},
+            task: {ru:"Напиши черновик названия и описания для любого предмета дома. Укажи назначение, материал или важную особенность — только если точно знаешь эти данные.",en:"Draft a title and description for an item at home. Include its purpose, material or an important feature only when you know those details."}
+        }
+    ],
+    [
+        {
+            title: {ru:"Композиция и визуальный порядок",en:"Composition and visual hierarchy"},
+            intro: {ru:"Композиция помогает расположить товар и дополнительные элементы так, чтобы изображение легко читалось. Главный объект должен оставаться самым заметным.",en:"Composition arranges the product and supporting elements so the image is easy to understand. The product should remain the main focus."},
+            points: {ru:["Выделяй главный объект и не перегружай фон.","Оставляй свободное пространство вокруг важных деталей.","Используй выравнивание и повторяющиеся отступы.","Проверяй, читается ли изображение на маленьком экране."],en:["Keep the product prominent and avoid a cluttered background.","Leave breathing room around important details.","Use alignment and consistent spacing.","Check readability on a small screen."]},
+            task: {ru:"Возьми фотографию любого товара и сделай простой макет: товар по центру, короткий заголовок и один дополнительный акцент.",en:"Choose a product photo and make a simple layout: product as the focus, a short heading and one supporting highlight."}
+        },
+        {
+            title: {ru:"Цвета и шрифты",en:"Colors and typography"},
+            intro: {ru:"Цвет и типографика задают настроение дизайна и влияют на читаемость. Важно выбрать небольшую согласованную палитру и не использовать слишком много шрифтов.",en:"Color and typography set the design's tone and affect readability. Choose a small, consistent palette and avoid using too many fonts."},
+            points: {ru:["Используй два-три основных цвета.","Проверяй контраст текста и фона.","Ограничься одним-двумя шрифтами.","Не делай длинные надписи слишком мелкими.","Сохраняй единый стиль во всей серии изображений."],en:["Use two or three main colors.","Check text-to-background contrast.","Limit the design to one or two typefaces.","Avoid making long text too small.","Keep a consistent style across the image set."]},
+            task: {ru:"Подбери палитру из трёх цветов и пару шрифтов для вымышленного товара. Проверь, чтобы заголовок хорошо читался на фоне.",en:"Choose a three-color palette and a pair of fonts for an imaginary product. Make sure the heading is readable against its background."}
+        },
+        {
+            title: {ru:"Инфографика и дополнительные слайды",en:"Infographics and extra slides"},
+            intro: {ru:"Инфографика помогает быстро показать свойства товара. Каждый слайд должен раскрывать одну понятную мысль и дополнять главное изображение.",en:"Infographics communicate product features quickly. Each slide should explain one clear idea and support the main image."},
+            points: {ru:["Выбирай только подтверждённые характеристики.","Используй короткие подписи и простые иконки.","Не закрывай текстом сам товар.","Распредели информацию по нескольким слайдам.","Сделай все изображения визуально согласованными."],en:["Use only verified product features.","Choose short labels and simple icons.","Do not cover the product with text.","Spread information across several slides.","Keep all images visually consistent."]},
+            task: {ru:"Составь план из трёх слайдов для товара: главное фото, преимущества и подробности/комплектация. Напиши, какую информацию покажешь на каждом.",en:"Plan three slides for a product: main image, benefits, and details/package contents. Write what each slide will communicate."}
+        }
+    ],
+    [
+        {
+            title: {ru:"Анализ конкурентов",en:"Competitor analysis"},
+            intro: {ru:"Анализ конкурентов помогает понять, как представлен похожий товар и какую информацию покупатели видят у других продавцов. Сравнивай не только оформление, но и содержание.",en:"Competitor analysis shows how similar products are presented and what information shoppers see from other sellers. Compare both design and content."},
+            points: {ru:["Выбери несколько товаров с похожим назначением.","Сравни фотографии, заголовки и описания.","Отметь, какие вопросы покупателей закрывают конкуренты.","Ищи возможности сделать информацию понятнее, не копируя чужой дизайн."],en:["Select several products with a similar purpose.","Compare photos, titles and descriptions.","Note which shopper questions competitors answer.","Look for ways to make your information clearer without copying others."]},
+            task: {ru:"Сравни три карточки конкурентов в одной категории. Запиши по два сильных решения и одну возможность улучшения для каждой.",en:"Compare three competitor listings in one category. Record two strengths and one improvement opportunity for each."}
+        },
+        {
+            title: {ru:"Ключевые запросы и SEO",en:"Keywords and SEO"},
+            intro: {ru:"Поисковая оптимизация помогает сделать карточку более понятной для поиска. Ключевые слова должны соответствовать товару и естественно вписываться в текст.",en:"Search optimization helps make a listing easier to discover. Keywords must accurately describe the product and fit naturally into the text."},
+            points: {ru:["Собирай слова, которыми покупатели могут искать товар.","Отделяй точные запросы от слишком общих.","Включай релевантные слова в название и описание естественно.","Не добавляй нерелевантные ключи ради количества.","Проверяй правила и рекомендации конкретной площадки."],en:["Collect phrases shoppers may use to find the product.","Separate specific queries from overly broad ones.","Use relevant terms naturally in the title and description.","Do not add irrelevant keywords just to increase their number.","Check the rules and guidance of the marketplace."]},
+            task: {ru:"Для выбранного товара составь список из 10 подходящих поисковых фраз. Удали те, которые не описывают товар точно.",en:"Create a list of 10 relevant search phrases for a product. Remove any that do not accurately describe it."}
+        },
+        {
+            title: {ru:"Оценка и улучшение карточки",en:"Evaluating and improving a listing"},
+            intro: {ru:"Аналитика помогает проверять гипотезы и находить слабые места. Не меняй всё сразу: фиксируй проблему, вноси одно обоснованное изменение и наблюдай за результатом.",en:"Analytics helps test ideas and find weaknesses. Avoid changing everything at once: identify an issue, make one justified change and observe the result."},
+            points: {ru:["Следи за доступными показателями просмотров и заказов.","Сопоставляй изменения с периодом, когда они были внесены.","Проверяй качество фотографий, названия и полноту характеристик.","Учитывай цену, отзывы, наличие товара и сезонность.","Делай выводы по данным, а не по одному случайному результату."],en:["Monitor available views and order metrics.","Compare results with the period when changes were made.","Review photo quality, title and completeness of specifications.","Consider price, reviews, stock availability and seasonality.","Base conclusions on data, not a single unusual result."]},
+            task: {ru:"Составь чек-лист проверки карточки из пяти пунктов и выбери одно улучшение, которое можно проверить первым.",en:"Create a five-point listing review checklist and choose one improvement to test first."}
+        }
+    ]
+];
+
+let currentCourseIndex = 0;
+let currentLessonIndex = 0;
+
+function getCompletedLessons(courseIndex) {
+    try {
+        return JSON.parse(localStorage.getItem("cma-progress-" + courseIndex) || "[]");
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveCompletedLessons(courseIndex, completed) {
+    localStorage.setItem("cma-progress-" + courseIndex, JSON.stringify(completed));
+}
+
+
+const practiceConfigs = [
+    {
+        heading:{ru:"Практика: собери основу карточки",en:"Practice: build a product listing"},
+        briefTitle:{ru:"Товар: настольная LED-лампа",en:"Product: LED desk lamp"},
+        brief:{ru:"Исходные данные: настольная лампа с LED-подсветкой, USB-питание, гибкая ножка, три режима яркости. Составь понятную карточку, не добавляя неподтверждённых свойств.",en:"Facts: LED desk lamp, USB powered, flexible neck, three brightness modes. Create a clear listing without adding unsupported claims."},
+        labels:[{ru:"Название товара",en:"Product title"},{ru:"Характеристики (минимум 3)",en:"Specifications (at least 3)"},{ru:"Описание товара",en:"Product description"},{ru:"Для кого и для каких задач подходит?",en:"Who is it for and what is it useful for?"}],
+        placeholders:["Например: Настольная LED-лампа","LED-подсветка\nUSB-питание\n3 режима яркости","Кратко опиши лампу и её особенности","Например: для учёбы, чтения и рабочего стола"],
+        preview:{ru:"Карточка товара",en:"Product listing"}, min:[5,15,20,10]
+    },
+    {
+        heading:{ru:"Практика: создай дизайн карточки",en:"Practice: design a product card"},
+        briefTitle:{ru:"Товар: термокружка 450 мл",en:"Product: 450 ml travel mug"},
+        brief:{ru:"Исходные данные: корпус из нержавеющей стали, двойные стенки, крышка с откидным клапаном. Используй только эти сведения — не придумывай неподтверждённые свойства.",en:"Facts: stainless-steel body, double walls, flip-top lid. Use only these facts; do not invent unsupported claims."},
+        labels:[{ru:"Заголовок карточки",en:"Card headline"},{ru:"Три преимущества",en:"Three product features"},{ru:"Короткое описание",en:"Short description"},{ru:"Идея главного изображения",en:"Main image concept"}],
+        placeholders:["Например: Термокружка для напитков","450 мл\nНержавеющая сталь\nДвойные стенки","Опиши товар понятными словами...","Опиши фон, расположение товара и текст на изображении"],
+        preview:{ru:"Предпросмотр дизайн-концепции",en:"Design concept preview"}, min:[5,10,20,10]
+    },
+    {
+        heading:{ru:"Практика: проанализируй продажи",en:"Practice: analyze sales"},
+        briefTitle:{ru:"Учебный кейс: бутылка для воды",en:"Practice case: water bottle"},
+        brief:{ru:"За неделю карточку посмотрели 1 000 раз, в корзину добавили 80 раз, заказали 20 раз. После изменения главного фото просмотры выросли до 1 200, но заказов осталось 20. Это учебные данные. Найди возможные причины и предложи следующий шаг.",en:"Weekly data: 1,000 listing views, 80 add-to-carts and 20 orders. After the main image was changed, views rose to 1,200 but orders stayed at 20. These are practice figures. Identify possible causes and suggest the next step."},
+        labels:[{ru:"Как ты оценишь результат изменения фото?",en:"How do you assess the image change?"},{ru:"Какие могут быть причины, почему заказы не выросли?",en:"Why might orders not have increased?"},{ru:"Какие 2 показателя ты проверишь дополнительно?",en:"Which two metrics would you check next?"},{ru:"Какое одно улучшение протестируешь следующим?",en:"What one improvement would you test next?"}],
+        placeholders:["Напиши вывод по цифрам...","Укажи возможные причины...","Например: конверсия в корзину, конверсия в заказ...","Опиши гипотезу и как поймёшь, сработала ли она"],
+        preview:{ru:"Твой аналитический разбор",en:"Your analysis"}, min:[15,20,10,15]
+    }
+];
+
+function practiceStorageKey() { return "cma-practice-draft-" + currentCourseIndex; }
+function getPracticeValues() {
+    return ["practiceTitle","practiceBenefits","practiceDescription","practiceVisual"].map(id => document.getElementById(id).value.trim());
+}
+function updatePracticePreview() {
+    const v=getPracticeValues();
+    document.getElementById("previewTitle").textContent=v[0] || (currentLanguage==="ru"?"Здесь появится твой ответ":"Your answer will appear here");
+    document.getElementById("previewBenefits").textContent=v[1] || "";
+    document.getElementById("previewDescription").textContent=v[2] || "";
+    document.getElementById("previewVisual").textContent=v[3] || "";
+}
+function configurePractice() {
+    const c=practiceConfigs[currentCourseIndex];
+    document.getElementById("practiceHeading").textContent=c.heading[currentLanguage];
+    document.getElementById("practiceProductTitle").textContent=c.briefTitle[currentLanguage];
+    document.getElementById("practiceBriefText").textContent=c.brief[currentLanguage];
+    document.getElementById("practicePreviewTag").textContent=c.preview[currentLanguage].toUpperCase();
+    document.getElementById("previewVisualLabel").textContent=currentLanguage==="ru"?"Дополнительный ответ:":"Additional answer:";
+    c.labels.forEach((x,i)=>document.getElementById("practiceLabel"+(i+1)).textContent=x[currentLanguage]);
+    ["practiceTitle","practiceBenefits","practiceDescription","practiceVisual"].forEach((id,i)=>document.getElementById(id).placeholder=c.placeholders[i]);
+    let draft={}; try{draft=JSON.parse(localStorage.getItem(practiceStorageKey())||"{}");}catch(e){}
+    ["practiceTitle","practiceBenefits","practiceDescription","practiceVisual"].forEach((id,i)=>document.getElementById(id).value=draft.values?.[i]||"");
+    document.getElementById("practiceFeedback").classList.remove("visible");
+    updatePracticePreview();
+}
+function savePracticeDraft() {
+    localStorage.setItem(practiceStorageKey(),JSON.stringify({values:getPracticeValues()}));
+    const f=document.getElementById("practiceFeedback");
+    f.textContent=currentLanguage==="ru"?"Черновик сохранён в этом браузере для этого курса.":"Draft saved in this browser for this course.";
+    f.classList.add("visible");
+}
+function checkPractice() {
+    const c=practiceConfigs[currentCourseIndex], values=getPracticeValues(), missing=[];
+    values.forEach((v,i)=>{if(v.length<c.min[i])missing.push(c.labels[i][currentLanguage].toLowerCase());});
+    const f=document.getElementById("practiceFeedback"); f.classList.add("visible");
+    if(missing.length){f.textContent=(currentLanguage==="ru"?"Заполни подробнее: ":"Please add more detail to: ")+missing.join(", ")+".";return;}
+    localStorage.setItem(practiceStorageKey(),JSON.stringify({values}));
+    f.textContent=currentLanguage==="ru"?"Отлично! Все части задания заполнены. Перечитай ответы и проверь, что выводы опираются на исходные данные.":"Great! All parts are filled in. Review your answers and make sure your conclusions are supported by the given facts.";
+}
+["practiceTitle","practiceBenefits","practiceDescription","practiceVisual"].forEach(id=>document.addEventListener("input",e=>{if(e.target.id===id)updatePracticePreview();}));
+
+function startCourse(index) {
+    currentCourseIndex = index;
+    currentLessonIndex = 0;
+    document.getElementById("mainContent").classList.add("hidden");
+    document.getElementById("courseDetails").classList.remove("visible");
+    document.getElementById("learningPage").classList.remove("visible");
+    document.getElementById("learningPage").classList.add("visible");
+    renderLearningPage();
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function renderLearningPage() {
+    const course = courses[currentCourseIndex];
+    const lessons = courseLessons[currentCourseIndex];
+    document.getElementById("learningCourseTitle").textContent = course.title[currentLanguage];
+    document.getElementById("learningCourseSubtitle").textContent =
+        currentLanguage === "ru" ? "Проходи уроки последовательно и отмечай завершённые." : "Complete the lessons in order and mark them as finished.";
+
+    const completed = getCompletedLessons(currentCourseIndex);
+    const percent = Math.round(completed.length / lessons.length * 100);
+    document.getElementById("progressText").textContent = currentLanguage === "ru"
+        ? `Прогресс: ${completed.length} из ${lessons.length} уроков`
+        : `Progress: ${completed.length} of ${lessons.length} lessons`;
+    document.getElementById("progressFill").style.width = percent + "%";
+    document.getElementById("progressPercent").textContent = percent + "%";
+
+    const list = document.getElementById("lessonList");
+    list.innerHTML = "";
+    lessons.forEach((lesson, index) => {
+        const button = document.createElement("button");
+        button.className = "lesson-item" +
+            (index === currentLessonIndex ? " active" : "") +
+            (completed.includes(index) ? " completed" : "");
+        const number = document.createElement("span");
+        number.className = "lesson-number";
+        number.textContent = (currentLanguage === "ru" ? "УРОК " : "LESSON ") + (index + 1);
+        const title = document.createElement("span");
+        title.textContent = lesson.title[currentLanguage];
+        button.append(number, title);
+        button.onclick = () => {
+            currentLessonIndex = index;
+            renderLearningPage();
+        };
+        list.appendChild(button);
+    });
+
+    const lesson = lessons[currentLessonIndex];
+    const practicePanel = document.getElementById("practiceBuilder");
+    const showPractice = currentLessonIndex === lessons.length - 1;
+    practicePanel.classList.toggle("visible", showPractice);
+    if (showPractice) configurePractice();
+    document.getElementById("lessonCounter").textContent =
+        (currentLanguage === "ru" ? "Урок " : "Lesson ") + (currentLessonIndex + 1) + " / " + lessons.length;
+    document.getElementById("lessonTitle").textContent = lesson.title[currentLanguage];
+    document.getElementById("lessonIntro").textContent = lesson.intro[currentLanguage];
+    document.getElementById("lessonTask").textContent = lesson.task[currentLanguage];
+
+    const points = document.getElementById("lessonPoints");
+    points.innerHTML = "";
+    lesson.points[currentLanguage].forEach(point => {
+        const li = document.createElement("li");
+        li.textContent = point;
+        points.appendChild(li);
+    });
+
+    const completeButton = document.getElementById("completeLessonBtn");
+    const isCompleted = completed.includes(currentLessonIndex);
+    completeButton.textContent = isCompleted
+        ? (currentLanguage === "ru" ? "Урок пройден ✓" : "Lesson completed ✓")
+        : (currentLanguage === "ru" ? "Отметить урок пройденным" : "Mark lesson complete");
+    completeButton.disabled = isCompleted;
+    completeButton.style.opacity = isCompleted ? "0.7" : "1";
+}
+
+function completeCurrentLesson() {
+    const completed = getCompletedLessons(currentCourseIndex);
+    if (!completed.includes(currentLessonIndex)) {
+        completed.push(currentLessonIndex);
+        saveCompletedLessons(currentCourseIndex, completed);
+    }
+    renderLearningPage();
+}
+
+function nextLesson() {
+    const total = courseLessons[currentCourseIndex].length;
+    if (currentLessonIndex < total - 1) {
+        currentLessonIndex++;
+        renderLearningPage();
+    } else {
+        const completed = getCompletedLessons(currentCourseIndex);
+        if (completed.length === total) {
+            alert(currentLanguage === "ru"
+                ? "Поздравляем! Ты завершил все уроки этого курса."
+                : "Congratulations! You completed all lessons in this course.");
+        } else {
+            alert(currentLanguage === "ru"
+                ? "Это последний урок. Отметь его пройденным, чтобы завершить курс."
+                : "This is the last lesson. Mark it complete to finish the course.");
+        }
+    }
+}
+
+function backToCourseDetails() {
+    document.getElementById("learningPage").classList.remove("visible");
+    document.getElementById("courseDetails").classList.add("visible");
+    openCourse(currentCourseIndex);
+}
+
+let currentLanguage = "ru";
+
+// ОТКРЫТИЕ РАЗДЕЛОВ САЙТА
+
+function showPage(page) {
+
+    document.getElementById("mainContent").classList.remove("hidden");
+    document.getElementById("courseDetails").classList.remove("visible");
+
+    document.querySelectorAll(".page-section").forEach(section => {
+        section.classList.add("hidden");
+    });
+
+    const selected = document.getElementById(page);
+
+    if (selected) {
+        selected.classList.remove("hidden");
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.page === page
+        );
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// ОТКРЫТИЕ КОНКРЕТНОГО КУРСА
+
+function openCourse(index) {
+
+    currentCourseIndex = index;
+    document.getElementById("learningPage").classList.remove("visible");
+    const course = courses[index];
+
+    if (!course) return;
+
+    document.getElementById("mainContent").classList.add("hidden");
+
+    const details = document.getElementById("courseDetails");
+    details.classList.add("visible");
+
+    document.getElementById("detailIcon").textContent = course.icon;
+
+    document.getElementById("detailTitle").textContent =
+        course.title[currentLanguage];
+
+    document.getElementById("detailDescription").textContent =
+        course.description[currentLanguage];
+
+    document.getElementById("detailModules").textContent =
+        course.modules[currentLanguage];
+
+    document.getElementById("detailLevel").textContent =
+        course.level[currentLanguage];
+
+    document.getElementById("detailDuration").textContent =
+        course.duration[currentLanguage];
+
+    document.getElementById("detailAbout").textContent =
+        course.about[currentLanguage];
+
+    document.getElementById("detailResult").textContent =
+        course.result[currentLanguage];
+
+    // Заполняем программу обучения
+
+    const program = document.getElementById("detailProgram");
+    program.innerHTML = "";
+
+    course.program[currentLanguage].forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        program.appendChild(li);
+    });
+
+    // Заполняем список навыков
+
+    const skills = document.getElementById("detailSkills");
+    skills.innerHTML = "";
+
+    course.skills[currentLanguage].forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        skills.appendChild(li);
+    });
+
+    updateStaticTexts();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// ВОЗВРАТ К КУРСАМ
+
+function backToCourses() {
+    showPage("courses");
+}
+
+// ПЕРЕКЛЮЧЕНИЕ ЯЗЫКА
+
+function toggleLanguage() {
+
+    currentLanguage = currentLanguage === "ru" ? "en" : "ru";
+
+    document.documentElement.lang = currentLanguage;
+
+    document.getElementById("languageBtn").textContent =
+        currentLanguage === "ru" ? "EN" : "RU";
+
+    updateStaticTexts();
+
+    // Если открыты подробности курса, обновляем их тоже
+
+    if (document.getElementById("courseDetails").classList.contains("visible")) {
+        openCourse(currentCourseIndex);
+    }
+
+    if (document.getElementById("learningPage").classList.contains("visible")) {
+        renderLearningPage();
+        updateStaticTexts();
+    }
+}
+
+// ОБНОВЛЕНИЕ ТЕКСТОВ НА СТРАНИЦЕ
+
+function updateStaticTexts() {
+
+    document.querySelectorAll("[data-ru]").forEach(element => {
+
+        const text = element.dataset[currentLanguage];
+
+        if (!text) return;
+
+        if (element.tagName === "H1") {
+            element.innerHTML = text;
+        } else {
+            element.textContent = text;
+        }
+    });
+
+    document.getElementById("languageBtn").textContent =
+        currentLanguage === "ru" ? "EN" : "RU";
+}
+
+// ОБНОВЛЕНИЕ ПРЕДПРОСМОТРА ПРИ ВВОДЕ
+["practiceTitle", "practiceBenefits", "practiceDescription", "practiceVisual"].forEach(id => {
+    const field = document.getElementById(id);
+    field.addEventListener("input", updatePracticePreview);
+});
+
+// НАЧАЛЬНАЯ СТРАНИЦА
+
+showPage("home");
+
+</script>
+
+</body>
+</html>
+
+
+
+
