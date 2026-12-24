@@ -395,6 +395,109 @@ footer {
         min-height: 480px;
     }
 }
+
+/* СИСТЕМА ОБУЧЕНИЯ */
+.learning-page {
+    display: none;
+    min-height: 75vh;
+    padding: 45px 0 90px;
+}
+.learning-page.visible { display: block; }
+.learning-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 22px 0 28px;
+}
+.learning-layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+.lesson-sidebar, .lesson-content {
+    background: #151320;
+    border: 1px solid #29243b;
+    border-radius: 16px;
+    padding: 24px;
+}
+.lesson-sidebar h2, .lesson-content h2 { margin-bottom: 16px; }
+.lesson-item {
+    width: 100%;
+    display: block;
+    text-align: left;
+    background: #1d192a;
+    border: 1px solid transparent;
+    color: #d3cede;
+    border-radius: 10px;
+    padding: 13px 14px;
+    margin: 9px 0;
+    line-height: 1.4;
+}
+.lesson-item:hover, .lesson-item.active {
+    border-color: #8056c9;
+    background: #2a1e45;
+}
+.lesson-item.completed::after {
+    content: " ✓";
+    color: #a78bfa;
+    float: right;
+}
+.lesson-number {
+    display: block;
+    color: #a78bfa;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+.lesson-content p { color: #b7b1c8; margin: 14px 0; }
+.lesson-content ul { list-style: none; margin: 18px 0; }
+.lesson-content li {
+    padding: 10px 0;
+    border-bottom: 1px solid #302a40;
+    color: #d3cede;
+}
+.lesson-content li::before {
+    content: "•";
+    color: #a78bfa;
+    font-size: 20px;
+    margin-right: 10px;
+}
+.lesson-task {
+    background: #211b32;
+    border: 1px solid #49366e;
+    border-radius: 13px;
+    padding: 20px;
+    margin: 24px 0;
+}
+.lesson-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+.progress-track {
+    width: 100%;
+    height: 9px;
+    background: #29243b;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0 7px;
+}
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: #8b5cf6;
+    transition: width .25s ease;
+}
+.progress-label { color: #aaa5bb; font-size: 13px; }
+@media (max-width: 760px) {
+    .learning-layout { grid-template-columns: 1fr; }
+    .lesson-sidebar { order: 2; }
+    .lesson-content { order: 1; }
+}
+
 </style>
 </head>
 
@@ -579,10 +682,57 @@ footer {
             </div>
         </div>
 
+
+        <button class="primary-btn" style="margin: 8px 0 22px;" onclick="startCourse(currentCourseIndex)" data-ru="Начать обучение" data-en="Start learning">
+            Начать обучение
+        </button>
+
         <button class="secondary-btn" onclick="backToCourses()" data-ru="← Вернуться к курсам" data-en="← Return to courses">
             ← Вернуться к курсам
         </button>
 
+    </div>
+</section>
+
+
+<!-- СТРАНИЦА ОБУЧЕНИЯ -->
+<section id="learningPage" class="learning-page">
+    <div class="container">
+        <button class="secondary-btn" onclick="backToCourseDetails()" data-ru="← К описанию курса" data-en="← Back to course">← К описанию курса</button>
+
+        <div class="learning-top">
+            <div>
+                <h1 id="learningCourseTitle" style="font-size: clamp(28px, 4vw, 42px); margin: 18px 0 6px;">Обучение</h1>
+                <p id="learningCourseSubtitle" style="color:#aaa5bb;">Проходи уроки последовательно и отмечай завершённые.</p>
+            </div>
+            <div style="min-width:220px; max-width:320px; flex:1;">
+                <div class="progress-label" id="progressText">Прогресс: 0 из 3 уроков</div>
+                <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+                <div class="progress-label" id="progressPercent">0%</div>
+            </div>
+        </div>
+
+        <div class="learning-layout">
+            <aside class="lesson-sidebar">
+                <h2 data-ru="Уроки курса" data-en="Course lessons">Уроки курса</h2>
+                <div id="lessonList"></div>
+            </aside>
+
+            <article class="lesson-content">
+                <div class="progress-label" id="lessonCounter">Урок 1</div>
+                <h2 id="lessonTitle" style="font-size:28px; margin-top:8px;">Название урока</h2>
+                <p id="lessonIntro"></p>
+                <ul id="lessonPoints"></ul>
+                <div class="lesson-task">
+                    <strong data-ru="Практическое задание" data-en="Practical task">Практическое задание</strong>
+                    <p id="lessonTask" style="margin-bottom:0;"></p>
+                </div>
+                <div class="lesson-actions">
+                    <button class="primary-btn" id="completeLessonBtn" onclick="completeCurrentLesson()" data-ru="Отметить урок пройденным" data-en="Mark lesson complete">Отметить урок пройденным</button>
+                    <button class="secondary-btn" onclick="nextLesson()" data-ru="Следующий урок →" data-en="Next lesson →">Следующий урок →</button>
+                </div>
+            </article>
+        </div>
     </div>
 </section>
 
@@ -834,6 +984,189 @@ const courses = [
 
 ];
 
+
+const courseLessons = [
+    [
+        {
+            title: {ru:"Как устроены маркетплейсы",en:"How marketplaces work"},
+            intro: {ru:"Маркетплейс — это площадка, на которой продавцы размещают товары, а покупатели выбирают и заказывают их. Карточка товара помогает представить продукт и дать покупателю нужную информацию.",en:"A marketplace is a platform where sellers list products and customers discover and order them. A product listing presents the item and gives shoppers the information they need."},
+            points: {ru:["Продавец добавляет товар и заполняет его данные.","Покупатель находит товар через поиск, каталог или рекламу.","Карточка объединяет фотографии, название, описание, характеристики, цену и отзывы.","У разных площадок интерфейс отличается, но задача карточки одна — понятно представить товар."],en:["A seller adds a product and enters its details.","A shopper finds it through search, categories or advertising.","A listing combines photos, title, description, specifications, price and reviews.","Each marketplace has its own interface, but the listing's job is to present the product clearly."]},
+            task: {ru:"Открой Wildberries или Ozon и найди три товара из одной категории. Посмотри, какие элементы есть в каждой карточке.",en:"Open Wildberries or Ozon and find three products in the same category. Identify the elements shown in each listing."}
+        },
+        {
+            title: {ru:"Из чего состоит карточка товара",en:"Product card structure"},
+            intro: {ru:"Хорошая карточка отвечает на основные вопросы покупателя: что это за товар, чем он полезен, как выглядит и подходит ли ему.",en:"A good product card answers shoppers' key questions: what the product is, why it is useful, what it looks like and whether it suits their needs."},
+            points: {ru:["Название помогает быстро понять, что продаётся.","Фотографии показывают внешний вид и важные детали.","Описание раскрывает особенности и сценарии использования.","Характеристики содержат конкретные параметры товара.","Отзывы и рейтинг помогают оценить опыт других покупателей."],en:["The title quickly explains what is being sold.","Photos show appearance and important details.","The description explains features and use cases.","Specifications provide concrete product details.","Reviews and ratings share other buyers' experiences."]},
+            task: {ru:"Выбери одну карточку и выпиши её основные элементы: название, фотографии, описание и характеристики. Отметь, какой информации тебе не хватает как покупателю.",en:"Choose one listing and write down its main elements: title, photos, description and specifications. Note what information you would still want as a shopper."}
+        },
+        {
+            title: {ru:"Название и описание товара",en:"Product title and description"},
+            intro: {ru:"Название должно быть понятным и конкретным. Описание помогает раскрыть преимущества, особенности и способы использования без лишних обещаний.",en:"A title should be clear and specific. The description explains benefits, features and use cases without making unsupported claims."},
+            points: {ru:["Начинай с понятного названия самого товара.","Добавляй важные отличительные характеристики, если они подтверждены.","Пиши короткими абзацами и избегай повторов.","Не указывай свойства, которых у товара нет.","Проверяй текст на ошибки перед публикацией."],en:["Start with the product's clear name.","Add important distinguishing features when they are verified.","Use short paragraphs and avoid repetition.","Never claim features the product does not have.","Proofread before publishing."]},
+            task: {ru:"Напиши черновик названия и описания для любого предмета дома. Укажи назначение, материал или важную особенность — только если точно знаешь эти данные.",en:"Draft a title and description for an item at home. Include its purpose, material or an important feature only when you know those details."}
+        }
+    ],
+    [
+        {
+            title: {ru:"Композиция и визуальный порядок",en:"Composition and visual hierarchy"},
+            intro: {ru:"Композиция помогает расположить товар и дополнительные элементы так, чтобы изображение легко читалось. Главный объект должен оставаться самым заметным.",en:"Composition arranges the product and supporting elements so the image is easy to understand. The product should remain the main focus."},
+            points: {ru:["Выделяй главный объект и не перегружай фон.","Оставляй свободное пространство вокруг важных деталей.","Используй выравнивание и повторяющиеся отступы.","Проверяй, читается ли изображение на маленьком экране."],en:["Keep the product prominent and avoid a cluttered background.","Leave breathing room around important details.","Use alignment and consistent spacing.","Check readability on a small screen."]},
+            task: {ru:"Возьми фотографию любого товара и сделай простой макет: товар по центру, короткий заголовок и один дополнительный акцент.",en:"Choose a product photo and make a simple layout: product as the focus, a short heading and one supporting highlight."}
+        },
+        {
+            title: {ru:"Цвета и шрифты",en:"Colors and typography"},
+            intro: {ru:"Цвет и типографика задают настроение дизайна и влияют на читаемость. Важно выбрать небольшую согласованную палитру и не использовать слишком много шрифтов.",en:"Color and typography set the design's tone and affect readability. Choose a small, consistent palette and avoid using too many fonts."},
+            points: {ru:["Используй два-три основных цвета.","Проверяй контраст текста и фона.","Ограничься одним-двумя шрифтами.","Не делай длинные надписи слишком мелкими.","Сохраняй единый стиль во всей серии изображений."],en:["Use two or three main colors.","Check text-to-background contrast.","Limit the design to one or two typefaces.","Avoid making long text too small.","Keep a consistent style across the image set."]},
+            task: {ru:"Подбери палитру из трёх цветов и пару шрифтов для вымышленного товара. Проверь, чтобы заголовок хорошо читался на фоне.",en:"Choose a three-color palette and a pair of fonts for an imaginary product. Make sure the heading is readable against its background."}
+        },
+        {
+            title: {ru:"Инфографика и дополнительные слайды",en:"Infographics and extra slides"},
+            intro: {ru:"Инфографика помогает быстро показать свойства товара. Каждый слайд должен раскрывать одну понятную мысль и дополнять главное изображение.",en:"Infographics communicate product features quickly. Each slide should explain one clear idea and support the main image."},
+            points: {ru:["Выбирай только подтверждённые характеристики.","Используй короткие подписи и простые иконки.","Не закрывай текстом сам товар.","Распредели информацию по нескольким слайдам.","Сделай все изображения визуально согласованными."],en:["Use only verified product features.","Choose short labels and simple icons.","Do not cover the product with text.","Spread information across several slides.","Keep all images visually consistent."]},
+            task: {ru:"Составь план из трёх слайдов для товара: главное фото, преимущества и подробности/комплектация. Напиши, какую информацию покажешь на каждом.",en:"Plan three slides for a product: main image, benefits, and details/package contents. Write what each slide will communicate."}
+        }
+    ],
+    [
+        {
+            title: {ru:"Анализ конкурентов",en:"Competitor analysis"},
+            intro: {ru:"Анализ конкурентов помогает понять, как представлен похожий товар и какую информацию покупатели видят у других продавцов. Сравнивай не только оформление, но и содержание.",en:"Competitor analysis shows how similar products are presented and what information shoppers see from other sellers. Compare both design and content."},
+            points: {ru:["Выбери несколько товаров с похожим назначением.","Сравни фотографии, заголовки и описания.","Отметь, какие вопросы покупателей закрывают конкуренты.","Ищи возможности сделать информацию понятнее, не копируя чужой дизайн."],en:["Select several products with a similar purpose.","Compare photos, titles and descriptions.","Note which shopper questions competitors answer.","Look for ways to make your information clearer without copying others."]},
+            task: {ru:"Сравни три карточки конкурентов в одной категории. Запиши по два сильных решения и одну возможность улучшения для каждой.",en:"Compare three competitor listings in one category. Record two strengths and one improvement opportunity for each."}
+        },
+        {
+            title: {ru:"Ключевые запросы и SEO",en:"Keywords and SEO"},
+            intro: {ru:"Поисковая оптимизация помогает сделать карточку более понятной для поиска. Ключевые слова должны соответствовать товару и естественно вписываться в текст.",en:"Search optimization helps make a listing easier to discover. Keywords must accurately describe the product and fit naturally into the text."},
+            points: {ru:["Собирай слова, которыми покупатели могут искать товар.","Отделяй точные запросы от слишком общих.","Включай релевантные слова в название и описание естественно.","Не добавляй нерелевантные ключи ради количества.","Проверяй правила и рекомендации конкретной площадки."],en:["Collect phrases shoppers may use to find the product.","Separate specific queries from overly broad ones.","Use relevant terms naturally in the title and description.","Do not add irrelevant keywords just to increase their number.","Check the rules and guidance of the marketplace."]},
+            task: {ru:"Для выбранного товара составь список из 10 подходящих поисковых фраз. Удали те, которые не описывают товар точно.",en:"Create a list of 10 relevant search phrases for a product. Remove any that do not accurately describe it."}
+        },
+        {
+            title: {ru:"Оценка и улучшение карточки",en:"Evaluating and improving a listing"},
+            intro: {ru:"Аналитика помогает проверять гипотезы и находить слабые места. Не меняй всё сразу: фиксируй проблему, вноси одно обоснованное изменение и наблюдай за результатом.",en:"Analytics helps test ideas and find weaknesses. Avoid changing everything at once: identify an issue, make one justified change and observe the result."},
+            points: {ru:["Следи за доступными показателями просмотров и заказов.","Сопоставляй изменения с периодом, когда они были внесены.","Проверяй качество фотографий, названия и полноту характеристик.","Учитывай цену, отзывы, наличие товара и сезонность.","Делай выводы по данным, а не по одному случайному результату."],en:["Monitor available views and order metrics.","Compare results with the period when changes were made.","Review photo quality, title and completeness of specifications.","Consider price, reviews, stock availability and seasonality.","Base conclusions on data, not a single unusual result."]},
+            task: {ru:"Составь чек-лист проверки карточки из пяти пунктов и выбери одно улучшение, которое можно проверить первым.",en:"Create a five-point listing review checklist and choose one improvement to test first."}
+        }
+    ]
+];
+
+let currentCourseIndex = 0;
+let currentLessonIndex = 0;
+
+function getCompletedLessons(courseIndex) {
+    try {
+        return JSON.parse(localStorage.getItem("cma-progress-" + courseIndex) || "[]");
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveCompletedLessons(courseIndex, completed) {
+    localStorage.setItem("cma-progress-" + courseIndex, JSON.stringify(completed));
+}
+
+function startCourse(index) {
+    currentCourseIndex = index;
+    currentLessonIndex = 0;
+    document.getElementById("mainContent").classList.add("hidden");
+    document.getElementById("courseDetails").classList.remove("visible");
+    document.getElementById("learningPage").classList.remove("visible");
+    document.getElementById("learningPage").classList.add("visible");
+    renderLearningPage();
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function renderLearningPage() {
+    const course = courses[currentCourseIndex];
+    const lessons = courseLessons[currentCourseIndex];
+    document.getElementById("learningCourseTitle").textContent = course.title[currentLanguage];
+    document.getElementById("learningCourseSubtitle").textContent =
+        currentLanguage === "ru" ? "Проходи уроки последовательно и отмечай завершённые." : "Complete the lessons in order and mark them as finished.";
+
+    const completed = getCompletedLessons(currentCourseIndex);
+    const percent = Math.round(completed.length / lessons.length * 100);
+    document.getElementById("progressText").textContent = currentLanguage === "ru"
+        ? `Прогресс: ${completed.length} из ${lessons.length} уроков`
+        : `Progress: ${completed.length} of ${lessons.length} lessons`;
+    document.getElementById("progressFill").style.width = percent + "%";
+    document.getElementById("progressPercent").textContent = percent + "%";
+
+    const list = document.getElementById("lessonList");
+    list.innerHTML = "";
+    lessons.forEach((lesson, index) => {
+        const button = document.createElement("button");
+        button.className = "lesson-item" +
+            (index === currentLessonIndex ? " active" : "") +
+            (completed.includes(index) ? " completed" : "");
+        const number = document.createElement("span");
+        number.className = "lesson-number";
+        number.textContent = (currentLanguage === "ru" ? "УРОК " : "LESSON ") + (index + 1);
+        const title = document.createElement("span");
+        title.textContent = lesson.title[currentLanguage];
+        button.append(number, title);
+        button.onclick = () => {
+            currentLessonIndex = index;
+            renderLearningPage();
+        };
+        list.appendChild(button);
+    });
+
+    const lesson = lessons[currentLessonIndex];
+    document.getElementById("lessonCounter").textContent =
+        (currentLanguage === "ru" ? "Урок " : "Lesson ") + (currentLessonIndex + 1) + " / " + lessons.length;
+    document.getElementById("lessonTitle").textContent = lesson.title[currentLanguage];
+    document.getElementById("lessonIntro").textContent = lesson.intro[currentLanguage];
+    document.getElementById("lessonTask").textContent = lesson.task[currentLanguage];
+
+    const points = document.getElementById("lessonPoints");
+    points.innerHTML = "";
+    lesson.points[currentLanguage].forEach(point => {
+        const li = document.createElement("li");
+        li.textContent = point;
+        points.appendChild(li);
+    });
+
+    const completeButton = document.getElementById("completeLessonBtn");
+    const isCompleted = completed.includes(currentLessonIndex);
+    completeButton.textContent = isCompleted
+        ? (currentLanguage === "ru" ? "Урок пройден ✓" : "Lesson completed ✓")
+        : (currentLanguage === "ru" ? "Отметить урок пройденным" : "Mark lesson complete");
+    completeButton.disabled = isCompleted;
+    completeButton.style.opacity = isCompleted ? "0.7" : "1";
+}
+
+function completeCurrentLesson() {
+    const completed = getCompletedLessons(currentCourseIndex);
+    if (!completed.includes(currentLessonIndex)) {
+        completed.push(currentLessonIndex);
+        saveCompletedLessons(currentCourseIndex, completed);
+    }
+    renderLearningPage();
+}
+
+function nextLesson() {
+    const total = courseLessons[currentCourseIndex].length;
+    if (currentLessonIndex < total - 1) {
+        currentLessonIndex++;
+        renderLearningPage();
+    } else {
+        const completed = getCompletedLessons(currentCourseIndex);
+        if (completed.length === total) {
+            alert(currentLanguage === "ru"
+                ? "Поздравляем! Ты завершил все уроки этого курса."
+                : "Congratulations! You completed all lessons in this course.");
+        } else {
+            alert(currentLanguage === "ru"
+                ? "Это последний урок. Отметь его пройденным, чтобы завершить курс."
+                : "This is the last lesson. Mark it complete to finish the course.");
+        }
+    }
+}
+
+function backToCourseDetails() {
+    document.getElementById("learningPage").classList.remove("visible");
+    document.getElementById("courseDetails").classList.add("visible");
+    openCourse(currentCourseIndex);
+}
+
 let currentLanguage = "ru";
 
 // ОТКРЫТИЕ РАЗДЕЛОВ САЙТА
@@ -870,6 +1203,8 @@ function showPage(page) {
 
 function openCourse(index) {
 
+    currentCourseIndex = index;
+    document.getElementById("learningPage").classList.remove("visible");
     const course = courses[index];
 
     if (!course) return;
@@ -954,16 +1289,12 @@ function toggleLanguage() {
     // Если открыты подробности курса, обновляем их тоже
 
     if (document.getElementById("courseDetails").classList.contains("visible")) {
+        openCourse(currentCourseIndex);
+    }
 
-        const title = document.getElementById("detailTitle").textContent;
-
-        const index = courses.findIndex(course =>
-            course.title[currentLanguage === "ru" ? "en" : "ru"] === title
-        );
-
-        if (index !== -1) {
-            openCourse(index);
-        }
+    if (document.getElementById("learningPage").classList.contains("visible")) {
+        renderLearningPage();
+        updateStaticTexts();
     }
 }
 
